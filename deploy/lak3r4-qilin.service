@@ -1,0 +1,16 @@
+[Unit]
+Description=LAK3R4 QILIN Flask App
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/lak3r4-qilin
+EnvironmentFile=/etc/lak3r4-qilin.env
+Environment="PATH=/opt/lak3r4-qilin/venv/bin"
+ExecStart=/opt/lak3r4-qilin/venv/bin/gunicorn app:app --bind 127.0.0.1:19432 --workers 1 --timeout 120 --log-level info --access-logfile - --error-logfile -
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

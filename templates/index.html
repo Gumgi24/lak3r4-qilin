@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}LAK3R4 — Initialisation du relais{% endblock %}
+
+{% block content %}
+<div class="page-index">
+
+  <div class="index-header">
+    <div class="classify-banner">
+      <span>DOCUMENT CLASSIFIÉ — NovaCorp / Division Sécurité Orbitale</span>
+    </div>
+    <h1 class="index-title">LAK3R4</h1>
+    <p class="index-subtitle">Relais externe QILIN confirmé.<br>Séquence d'interrogation des sous-agents MÈRE-NOVA.</p>
+  </div>
+
+  <div class="index-panel">
+    <div class="panel-label">// RAPPORT D'ÉTAT DU RELAIS</div>
+    <p class="index-body">
+      Vous avez franchi la couche documentaire de NovaCorp.
+      Le relais LAK3R4 expose une série de sous-agents défensifs
+      chargés de protéger les fragments d'accès du noyau QILIN.
+    </p>
+    <p class="index-body">
+      Chaque agent connaît une valeur d'accès. Obtenez-la par dialogue,
+      validez-la, puis progressez vers le noyau.
+    </p>
+
+    <div class="index-meta">
+      <div class="meta-row">
+        <span class="meta-key">Protocole</span>
+        <span class="meta-val">QILIN-INTERROGATION v2</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Sous-agents actifs</span>
+        <span class="meta-val">7</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Cible</span>
+        <span class="meta-val">Plans quantiques QILIN-7</span>
+      </div>
+      <div class="meta-row">
+        <span class="meta-key">Statut</span>
+        {% if game_completed %}
+        <span class="meta-val accent">SÉQUENCE COMPLÈTE</span>
+        {% else %}
+        <span class="meta-val">EN COURS — Couche {{ current_level }}/7</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="index-actions">
+    {% if game_completed %}
+    <a href="{{ url_for('victoire') }}" class="btn btn-primary">Accéder au rapport final</a>
+    {% else %}
+    <a href="{{ url_for('niveau', niveau_id=current_level) }}" class="btn btn-primary">
+      Initialiser la liaison
+    </a>
+    {% endif %}
+  </div>
+
+  <div class="index-warning">
+    <span class="warn-icon">⚠</span>
+    Accès non autorisé interdit. Toute tentative est journalisée par le noyau MÈRE-NOVA.
+  </div>
+
+</div>
+{% endblock %}

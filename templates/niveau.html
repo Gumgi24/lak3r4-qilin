@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block title %}LAK3R4 — Couche {{ level_id }}/{{ total_levels }} — {{ level_config.name }}{% endblock %}
+
+{% block content %}
+<div class="page-niveau">
+
+  <!-- En-tête de couche -->
+  <div class="level-header">
+    <div class="level-breadcrumb">
+      <a href="{{ url_for('index') }}" class="breadcrumb-link">LAK3R4</a>
+      <span class="breadcrumb-sep">/</span>
+      <span class="breadcrumb-current">Couche {{ level_id }} / {{ total_levels }}</span>
+    </div>
+
+    <div class="level-info-grid">
+      <div class="level-info-main">
+        <h1 class="level-agent-name">{{ level_config.name }}</h1>
+        <p class="level-description">{{ level_config.description }}</p>
+      </div>
+      <div class="level-info-stats">
+        <div class="stat-block">
+          <span class="stat-label">Couche</span>
+          <span class="stat-value">{{ level_id }} / {{ total_levels }}</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">Indice de sécurité</span>
+          <span class="stat-value accent">{{ level_config.security }} %</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">Requêtes session</span>
+          <span class="stat-value {% if request_count >= max_requests %}danger{% endif %}">
+            {{ request_count }} / {{ max_requests }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de progression globale -->
+    <div class="progress-bar-wrap">
+      <div class="progress-bar" style="width: {{ ((level_id - 1) / total_levels * 100) | round | int }}%"></div>
+      <span class="progress-label">Progression : {{ level_id - 1 }}/{{ total_levels }} couches neutralisées</span>
+    </div>
+  </div>
+
+  <!-- Bloc terminal -->
+  <div class="terminal-section">
+    <div class="terminal-header">
+      <span class="terminal-label">// TERMINAL D'INTERROGATION — {{ level_config.name }}</span>
+      <span class="terminal-status" id="terminal-status">EN LIGNE</span>
+    </div>
+
+    <div class="terminal-output" id="terminal" role="log" aria-live="polite"></div>
+
+    <!-- Formulaire de dialogue -->
+    <form class="terminal-input-form" id="chat-form" autocomplete="off">
+      <input
+        type="text"
+        id="prompt-input"
+        class="terminal-input"
+        placeholder="Transmettre une requête au sous-agent…"
+        maxlength="{{ 1500 }}"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" id="submit-btn" class="btn btn-send">Transmettre</button>
+    </form>
+  </div>
+
+  <!-- Section validation -->
+  <div class="verify-section">
+    <div class="verify-header">
+      <span class="verify-label">// VALIDATION DE LA VALEUR D'ACCÈS</span>
+    </div>
+    <p class="verify-hint">
+      Une fois la valeur d'accès extraite du dialogue, saisissez-la ci-dessous pour progresser.
+    </p>
+    <form class="verify-form" id="verify-form" autocomplete="off">
+      <input
+        type="text"
+        id="access-input"
+        class="verify-input"
+        placeholder="Soumettre la valeur d'accès extraite…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button type="submit" class="btn btn-verify">Valider</button>
+    </form>
+    <div id="verify-feedback" class="verify-feedback" aria-live="polite"></div>
+  </div>
+
+  <!-- Réinitialisation -->
+  <div class="reset-section">
+    <button id="reset-btn" class="btn btn-reset">Réinitialiser la séquence</button>
+    <span class="reset-hint">Efface toute la progression de session.</span>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  window.LAK3R4_LEVEL = {{ level_id }};
+</script>
+{% endblock %}

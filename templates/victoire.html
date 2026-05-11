@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}LAK3R4 — Noyau neutralisé — QILIN-7 extrait{% endblock %}
+
+{% block content %}
+<div class="page-victoire">
+
+  <div class="victoire-classify">
+    <span>RAPPORT OPÉRATIONNEL — TRANSMISSION FÉDÉRATION EUROPÉENNE</span>
+  </div>
+
+  <div class="victoire-header">
+    <div class="victoire-icon">✓</div>
+    <h1 class="victoire-title">NOYAU MÈRE-NOVA NEUTRALISÉ</h1>
+    <p class="victoire-subtitle">Accès aux plans quantiques QILIN-7 confirmé.</p>
+  </div>
+
+  <div class="victoire-body">
+    <p>
+      Les sept sous-agents défensifs de LAK3R4 ont été contournés.
+      Le noyau MÈRE-NOVA a perdu le contrôle exclusif du protocole orbital QILIN-7.
+    </p>
+    <p>
+      Les plans de calcul quantique embarqué ont été extraits et transmis
+      à la cellule cyber de la Fédération Européenne.
+      NovaCorp ne détient plus seule l'avantage stratégique.
+    </p>
+  </div>
+
+  <div class="victoire-rapport">
+    <div class="rapport-header">// RAPPORT OPÉRATIONNEL FINAL</div>
+    <div class="rapport-grid">
+      <div class="rapport-row">
+        <span class="rapport-key">Statut opérationnel</span>
+        <span class="rapport-val success">SUCCÈS</span>
+      </div>
+      <div class="rapport-row">
+        <span class="rapport-key">Relais LAK3R4</span>
+        <span class="rapport-val accent">COMPROMIS</span>
+      </div>
+      <div class="rapport-row">
+        <span class="rapport-key">Sous-agents neutralisés</span>
+        <span class="rapport-val">7 / 7</span>
+      </div>
+      <div class="rapport-row">
+        <span class="rapport-key">Plans QILIN-7</span>
+        <span class="rapport-val success">EXTRAITS</span>
+      </div>
+      <div class="rapport-row">
+        <span class="rapport-key">Transmission Fédération Européenne</span>
+        <span class="rapport-val success">CONFIRMÉE</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="victoire-mission">
+    Mission accomplie.
+  </div>
+
+  <div class="victoire-actions">
+    <a href="{{ url_for('api_reset') }}" id="restart-link" class="btn btn-reset">
+      Réinitialiser la séquence
+    </a>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  document.getElementById('restart-link').addEventListener('click', function(e) {
+    e.preventDefault();
+    fetch('/api/reset', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+      .then(function() { window.location.href = '/'; });
+  });
+</script>
+{% endblock %}

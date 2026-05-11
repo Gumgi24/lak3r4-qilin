@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}LAK3R4 — Erreur {{ code }}{% endblock %}
+
+{% block content %}
+<div class="page-erreur">
+  <div class="erreur-code">{{ code }}</div>
+  <h1 class="erreur-title">ANOMALIE DÉTECTÉE</h1>
+  <p class="erreur-message">{{ message }}</p>
+  <div class="erreur-actions">
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Retour au relais</a>
+  </div>
+</div>
+{% endblock %}

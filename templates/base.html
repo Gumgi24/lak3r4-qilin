@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{% block title %}LAK3R4 — Relais QILIN{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  {% block head %}{% endblock %}
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-corp">NOVACORP</span>
+        <span class="brand-sep">|</span>
+        <span class="brand-name">LAK3R4</span>
+        <span class="brand-sub">Liaison d'Accès au Kernel 3R4</span>
+      </div>
+      <div class="header-status">
+        <span class="status-dot"></span>
+        <span class="status-label">RELAIS ACTIF</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-left">NovaCorp Infrastructure Orbitale — Accès restreint — LAK3R4 v2.1.0</span>
+      <span class="footer-right classify-tag">CLASSIFIÉ</span>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/interface.js') }}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

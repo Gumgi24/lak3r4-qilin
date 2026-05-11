@@ -1,0 +1,14 @@
+tunnel: <TUNNEL_UUID>
+credentials-file: /etc/cloudflared/<TUNNEL_UUID>.json
+
+ingress:
+  # Première partie — QILIN (port 18743 par convention)
+  - hostname: qilin.novacorporation.cc
+    service: http://127.0.0.1:18743
+
+  # Deuxième partie — LAK3R4 QILIN (port 19432)
+  - hostname: lak3r4-qilin.novacorporation.cc
+    service: http://127.0.0.1:19432
+
+  # Règle par défaut obligatoire
+  - service: http_status:404
